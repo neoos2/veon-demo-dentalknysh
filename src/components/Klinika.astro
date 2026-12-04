@@ -1,0 +1,32 @@
+---
+const photos = [
+  { src: "img/vkhid-500.webp", w: 500, alt: "Вхід до клініки DentalKnysh на вулиці Стуса, 24, вивіска над дверима", cap: "Вхід з вулиці Стуса" },
+  { src: "img/retseptsiia-500.webp", w: 500, alt: "Рецепція клініки DentalKnysh", cap: "Рецепція" },
+  { src: "img/kabinet-500.webp", w: 500, alt: "Стоматологічний кабінет клініки DentalKnysh", cap: "Кабінет" },
+  { src: "img/sterylizatsiia-600.webp", w: 600, alt: "Скляні двері стерилізаційної кімнати в клініці DentalKnysh", cap: "Стерилізаційна кімната" },
+];
+---
+<section id="klinika" class="clinic" aria-labelledby="clinic-title" data-rec="UX-R013">
+  <div class="container clinic__grid">
+    <div class="clinic__text">
+      <h2 id="clinic-title" class="h2">Клініка на Стуса, 24</h2>
+      <p>Мікроскоп, інтраоральний сканер і окрема стерилізаційна кімната.</p>
+      <p class="clinic__fact"><strong>Працюємо навіть у BLACKOUT</strong>, у клініці є генератор.</p>
+      <p class="clinic__fact">Ліцензія МОЗ України АД №064304 від 09.08.2012.</p>
+    </div>
+    <figure class="clinic__hero">
+      <img src="img/mikroskop-720.webp" srcset="img/mikroskop-720.webp 720w, img/mikroskop-1080.webp 1080w" sizes="(min-width: 1200px) 644px, (min-width: 768px) 50vw, 90vw" width="720" height="540" alt="Стоматологічний мікроскоп у кабінеті, на стіні логотип DentalKnysh" loading="lazy" decoding="async" />
+      <figcaption>Мікроскоп для лікування каналів</figcaption>
+    </figure>
+    <ul class="clinic__row">
+      {photos.map((p) => (
+        <li>
+          <figure>
+            <img src={p.src} width={p.w} height={Math.round(p.w * 1.25)} alt={p.alt} loading="lazy" decoding="async" />
+            <figcaption>{p.cap}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

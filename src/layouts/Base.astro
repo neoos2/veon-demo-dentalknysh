@@ -1,0 +1,42 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import "../styles/site.css";
+import displayFont from "../assets/fonts/fixel-display-600.woff2?url";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; jsonld?: object; }
+const { lang, title, description, canonical, jsonld } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-rec="SE-R002">{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    {jsonld && <script type="application/ld+json" data-rec="SE-R003" set:html={JSON.stringify(jsonld)} />}
+    <slot name="head" />
+    <style is:global>
+      /* Floor 34: clip, never hidden (also set in global.css) */
+      html { overflow-x: clip; }
+      body { overflow-x: clip; }
+    </style>
+  </head>
+  <body id="top" data-rec="SP-R001,SP-R003,GA-R004,MA-R005,WA-R002">
+    <a class="skip-link" href="#main">{lang.startsWith("uk") ? "До змісту" : lang.startsWith("ru") ? "К содержанию" : "Skip to content"}</a>
+    <slot name="header" />
+    <main id="main" data-rec="SE-R004"><slot /></main>
+    <slot name="footer" />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/ui.ts"></script>
+  </body>
+</html>

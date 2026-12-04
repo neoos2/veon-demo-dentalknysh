@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PriceRow from "./PriceRow.astro";
+import Messengers from "./Messengers.astro";
+import BeforeAfter from "./BeforeAfter.astro";
+import { implantRows, veneerRows, FUTURE } from "../data/clinic";
+---
+<section id="napryamy" class="napr" aria-labelledby="napr-title" data-rec="UX-R007">
+  <div class="container">
+    <h2 id="napr-title" class="h2 napr__title">Імплантація і вініри</h2>
+    <div class="napr__grid">
+      <article id="implantatsiia" class="napr__impl" aria-labelledby="impl-title">
+        <h3 id="impl-title" class="h3">Імплантація</h3>
+        <p class="napr__intro">Від одного зуба до повної щелепи на All-on-4 або All-on-6. Робимо кісткову пластику і синус-ліфтинг, коли кістки замало.</p>
+        <p class="napr__figure"><span class="napr__from">від</span> 560 €<span class="napr__unit">один зуб під ключ</span></p>
+        <dl class="estimate">
+          {implantRows.map((r) => <PriceRow name={r.name} price={r.price} />)}
+        </dl>
+        <p class="napr__note">Гарантія на імпланти і коронки. Остаточну суму лікар називає після консультації.</p>
+        <p class="napr__more">
+          <FutureLink note={FUTURE} class="flink">Калькулятор вартості</FutureLink>
+          <FutureLink note={FUTURE} class="flink">Детальніше про імплантацію</FutureLink>
+        </p>
+      </article>
+
+      <article id="viniry" class="napr__ven" aria-labelledby="ven-title">
+        <h3 id="ven-title" class="h3">Вініри</h3>
+        <p class="napr__intro">Керамічні або цирконієві вініри змінюють форму і колір зубів.</p>
+        <p class="napr__figure">210 €<span class="napr__unit">за один зуб</span></p>
+        <dl class="estimate">
+          {veneerRows.map((r) => <PriceRow name={r.name} price={r.price} />)}
+        </dl>
+        <BeforeAfter src="img/vin-1-480.webp" srcset="img/vin-1-480.webp 480w, img/vin-1-650.webp 650w" sizes="(min-width: 1200px) 420px, (min-width: 768px) 40vw, 90vw" width="480" height="606" alt="Керамічні вініри в DentalKnysh: зуби пацієнта до лікування і після" />
+        <p class="napr__more">
+          <FutureLink note={FUTURE} class="flink">Детальніше про вініри</FutureLink>
+        </p>
+      </article>
+    </div>
+    <div class="napr__talk">
+      <p class="napr__talk-title">Обговорити мій випадок</p>
+      <Messengers label="Обговорити імплантацію або вініри в месенджері" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/clinic";
+---
+<footer class="ftr">
+  <div class="container ftr__row">
+    <a class="ftr__logo" href="#top" aria-label="DentalKnysh, на початок сторінки">
+      <img src="img/logo.png" width="210" height="49" alt="DentalKnysh" loading="lazy" />
+    </a>
+    <div class="ftr__legal">
+      <p>ФОП Книш Ігор Ігорович</p>
+      <p>Ліцензія МОЗ України АД №064304 від 09.08.2012</p>
+    </div>
+    <ul class="ftr__links">
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Договір-оферта</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Оплата і повернення</FutureLink></li>
+    </ul>
+  </div>
+</footer>

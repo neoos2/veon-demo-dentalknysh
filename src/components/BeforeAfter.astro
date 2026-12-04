@@ -1,0 +1,12 @@
+---
+// Client's own before/after collage (before on top, after below). Labels sit at the seam; the image itself is not cut.
+interface Props { src: string; srcset?: string; width: number; height: number; alt: string; sizes?: string; }
+const { src, srcset, width, height, alt, sizes = "(min-width: 1200px) 420px, (min-width: 768px) 30vw, 80vw" } = Astro.props;
+---
+<figure class="ba" data-reveal="clip">
+  <div class="ba__frame">
+    <img src={src} srcset={srcset} sizes={srcset ? sizes : undefined} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+    <span class="ba__tag ba__tag--before" aria-hidden="true">до</span>
+    <span class="ba__tag ba__tag--after" aria-hidden="true">після</span>
+  </div>
+</figure>

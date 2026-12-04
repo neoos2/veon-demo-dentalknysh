@@ -1,0 +1,48 @@
+---
+import Icon from "./Icon.astro";
+import Messengers from "./Messengers.astro";
+import { phone, address } from "../data/clinic";
+---
+<section id="hero" class="hero" data-rec="UX-R001,GA-R001,MA-R001,S-R009" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <h1 id="hero-title" class="hero__title" data-rec="UX-R006,SE-R001">Стоматологія у Львові: імплантація і вініри з відкритими цінами</h1>
+    <p class="hero__lead">Імплантацію веде головний лікар Ігор Ігорович Книш, хірург-імплантолог. Канали лікуємо під мікроскопом.</p>
+
+    <aside class="plate hero__plate" aria-label="Перший візит" data-plate>
+      <p class="plate__price"><span class="plate__title">Перший візит</span> Консультація <span class="plate__sum">500 грн</span></p>
+      <a class="btn btn--action plate__call" data-rec="WA-R001" href={phone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+      <a class="plate__number" href={phone.href}>{phone.display}</a>
+      <Messengers tone="dark" />
+      <ul class="plate__notes">
+        <li>з планом лікування і кошторисом&nbsp;—&nbsp;700&nbsp;грн</li>
+        <li>стерильний набір і робота в&nbsp;4&nbsp;руки&nbsp;—&nbsp;у&nbsp;ціні</li>
+      </ul>
+      <div class="plate__where">
+        <p>{address.short}, Львів</p>
+        <p>Пн–Пт 09:00–20:00</p>
+        <a href="#kontakty">Як дістатися</a>
+      </div>
+    </aside>
+
+    <div class="sum hero__sum" data-reveal="sum">
+      <p class="visually-hidden">Імплантація одного зуба під ключ: імплант R1, перший етап — 250 €, формувач і абатмент — 170 €, металокерамічна коронка — 140 €, разом від 560 €.</p>
+      <ol class="sum__terms" aria-hidden="true">
+        <li class="sum__term"><span class="sum__fig">250 €</span><span class="sum__cap">імплант R1, перший етап</span></li>
+        <li class="sum__op">+</li>
+        <li class="sum__term"><span class="sum__fig">170 €</span><span class="sum__cap">формувач і абатмент</span></li>
+        <li class="sum__op">+</li>
+        <li class="sum__term"><span class="sum__fig">140 €</span><span class="sum__cap">металокерамічна коронка</span></li>
+      </ol>
+      <p class="sum__total" aria-hidden="true"><span class="sum__eq">=</span> <span class="sum__from">від</span> 560 €</p>
+      <p class="sum__cap sum__cap--total" aria-hidden="true">один зуб під ключ</p>
+    </div>
+  </div>
+
+</section>
+
+  <figure class="team-strip">
+    <picture>
+      <source media="(min-width: 768px)" srcset="img/team-1600.webp 1600w, img/team-1000.webp 1000w" sizes="100vw" />
+      <img src="img/team-640.webp" srcset="img/team-640.webp 640w, img/team-1000.webp 1000w" sizes="100vw" width="1600" height="800" alt="Команда DentalKnysh у фірмових блакитних поло в холі клініки на Стуса, 24" fetchpriority="high" decoding="async" data-rec="SE-R005,SP-R004" />
+    </picture>
+  </figure>

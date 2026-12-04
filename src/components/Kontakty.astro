@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import Messengers from "./Messengers.astro";
+import { phone, email, address, hours, socials } from "../data/clinic";
+---
+<section id="kontakty" class="contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <h2 id="contacts-title" class="h2 contacts__title">Як записатися</h2>
+    <p class="contacts__number"><a href={phone.href}>{phone.display}</a></p>
+
+    <div class="contacts__act">
+      <a class="btn btn--action contacts__call" href={phone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+      <Messengers tone="dark" />
+      <p class="contacts__mail"><Icon name="mail" /><a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+
+    <div class="contacts__where">
+      <h3 class="contacts__h">Адреса</h3>
+      <p>{address.full}</p>
+      <p><a class="link-dark" href={address.map} target="_blank" rel="noopener"><Icon name="map" /><span>Відкрити на карті</span></a></p>
+    </div>
+
+    <div class="contacts__hours">
+      <h3 class="contacts__h">Графік</h3>
+      <dl class="hours">
+        {hours.map((h) => <div><dt>{h.days}</dt><dd>{h.time}</dd></div>)}
+      </dl>
+      <p class="contacts__muted">Працюємо навіть у BLACKOUT, є генератор.</p>
+    </div>
+
+    <div class="contacts__social">
+      <h3 class="contacts__h">Соцмережі</h3>
+      <ul>
+        {socials.map((s) => <li><a class="link-dark" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import FutureLink from "./FutureLink.astro";
+import PriceRow from "./PriceRow.astro";
+import Icon from "./Icon.astro";
+import { priceEur, priceUah, phone, FUTURE } from "../data/clinic";
+---
+<section id="tsiny" class="prices" aria-labelledby="prices-title" data-rec="UX-R007">
+  <div class="container prices__grid">
+    <div class="prices__main">
+      <h2 id="prices-title" class="h2">Ціни і перший візит</h2>
+
+      <dl class="plate prices__first">
+        <div class="row row--plate">
+          <dt class="row__name">Консультація лікаря, стерильний набір і робота в 4 руки</dt>
+          <dd class="row__price">500 грн</dd>
+        </div>
+        <div class="row row--plate">
+          <dt class="row__name">Консультація з планом лікування і кошторисом</dt>
+          <dd class="row__price">700 грн</dd>
+        </div>
+      </dl>
+
+      <h3 class="prices__group">В євро</h3>
+      <dl class="estimate">
+        {priceEur.map((r) => <PriceRow name={r.name} price={r.price} />)}
+      </dl>
+
+      <h3 class="prices__group">У гривнях</h3>
+      <dl class="estimate">
+        {priceUah.map((r) => <PriceRow name={r.name} price={r.price} />)}
+      </dl>
+
+      <p class="prices__date">Прайс оновлено 20.11.2026. Остаточна вартість — після консультації.</p>
+      <p class="prices__more"><FutureLink note={FUTURE} class="flink">Повний прайс</FutureLink></p>
+    </div>
+
+    <aside class="prices__terms" aria-label="Умови">
+      <h3 class="prices__group">Умови</h3>
+      <ul class="terms">
+        <li><strong>−10%</strong> військовим, ветеранам і людям від 60 років, крім акційних послуг</li>
+        <li>Оплата карткою Visa або Mastercard, онлайн через LiqPay</li>
+        <li>Поетапна оплата або розстрочка за домовленістю</li>
+        <li>Документи для страхової в Україні й за кордоном: рахунок, акт, фіскальний чек</li>
+        <li>Гарантія на матеріали та роботи</li>
+      </ul>
+      <a class="btn btn--line prices__call" href={phone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+    </aside>
+  </div>
+</section>

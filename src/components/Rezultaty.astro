@@ -1,0 +1,68 @@
+---
+import BeforeAfter from "./BeforeAfter.astro";
+import { socials } from "../data/clinic";
+const youtube = socials.find((s) => s.label === "YouTube")!;
+// Video reviews from the clinic's own YouTube channel (titles checked via oEmbed 2026-12-04).
+const videos = [
+  { id: "6jTcAKVQqrI", cap: "Відгук пацієнтки" },
+  { id: "JUYjsc60I14", cap: "Відгук пацієнта" },
+  { id: "fb4vJ7QiB_Y", cap: "Відгуки пацієнтів" },
+];
+const implants = [
+  { src: "img/impl-1-500.webp", w: 500, h: 631, alt: "Повна імплантація двох щелеп: до лікування і після" },
+  { src: "img/impl-2-500.webp", w: 500, h: 499, alt: "Імплантація зубів: до лікування і після" },
+  { src: "img/impl-3-500.webp", w: 500, h: 625, alt: "Відновлення щелепи коронками на імплантах: до лікування і після" },
+];
+const veneers = [
+  { src: "img/vin-2-480.webp", set: "img/vin-2-480.webp 480w, img/vin-2-550.webp 550w", w: 480, h: 600, alt: "Керамічні вініри: до лікування і після" },
+  { src: "img/vin-3-480.webp", set: "img/vin-3-480.webp 480w, img/vin-3-800.webp 800w", w: 480, h: 609, alt: "Керамічні вініри, другий випадок: до лікування і після" },
+  { src: "img/vin-1-480.webp", set: "img/vin-1-480.webp 480w, img/vin-1-650.webp 650w", w: 480, h: 606, alt: "Керамічні вініри, третій випадок: до лікування і після" },
+];
+---
+<section id="rezultaty" class="res" aria-labelledby="res-title" data-rec="S-R010">
+  <div class="container">
+    <div class="res__head">
+      <h2 id="res-title" class="h2">Результати: до і після</h2>
+      <p class="res__lead">Фото пацієнтів клініки: зверху зуби до лікування, знизу після.</p>
+    </div>
+
+    <div class="res__tabs" role="tablist" aria-label="Вид лікування" data-tabs hidden>
+      <button type="button" role="tab" id="tab-impl" aria-controls="panel-impl" aria-selected="true">Імплантація</button>
+      <button type="button" role="tab" id="tab-ven" aria-controls="panel-ven" aria-selected="false" tabindex="-1">Вініри</button>
+      <span class="res__indicator" aria-hidden="true"></span>
+    </div>
+
+    <div class="res__panels">
+      <div class="res__panel" id="panel-impl" role="tabpanel" aria-labelledby="tab-impl">
+        <h3 class="res__panel-title">Імплантація</h3>
+        <ul class="res__row">
+          {implants.map((p) => <li><BeforeAfter src={p.src} width={p.w} height={p.h} alt={p.alt} /></li>)}
+        </ul>
+      </div>
+      <div class="res__panel" id="panel-ven" role="tabpanel" aria-labelledby="tab-ven">
+        <h3 class="res__panel-title">Вініри</h3>
+        <ul class="res__row">
+          {veneers.map((p) => <li><BeforeAfter src={p.src} srcset={p.set} width={p.w} height={p.h} alt={p.alt} /></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="res__videos">
+      <h3 class="res__videos-title">Відеовідгуки</h3>
+      <ul class="res__video-row">
+        {videos.map((v) => (
+          <li>
+            <a class="video" href={youtube.href} target="_blank" rel="noopener">
+              <span class="video__frame">
+                <img src={`img/video-${v.id}.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />
+                <span class="video__play" aria-hidden="true"></span>
+              </span>
+              <span class="video__cap">{v.cap}<span class="visually-hidden"> (відео на YouTube)</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="res__more"><a class="link-dark" href={youtube.href} target="_blank" rel="noopener">Усі відео на YouTube</a></p>
+    </div>
+  </div>
+</section>

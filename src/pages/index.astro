@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Napryamy from "../components/Napryamy.astro";
+import Rezultaty from "../components/Rezultaty.astro";
+import Likar from "../components/Likar.astro";
+import Tsiny from "../components/Tsiny.astro";
+import Poslugy from "../components/Poslugy.astro";
+import Klinika from "../components/Klinika.astro";
+import Faq from "../components/Faq.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { faq, socials, email } from "../data/clinic";
+
+const title = "Стоматологія у Львові — імплантація і вініри | DentalKnysh";
+const description = "DentalKnysh, вул. Стуса, 24, Львів: імплантація від 560 €, керамічні вініри від 210 €, лікування каналів під мікроскопом. Консультація — 500 грн.";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dentist",
+      name: "DentalKnysh",
+      telephone: "+380636798196",
+      email,
+      image: "img/team-1600.webp",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Стуса, 24", addressLocality: "Львів", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+      ],
+      sameAs: socials.map((s) => s.href),
+      makesOffer: [
+        { "@type": "Offer", name: "Консультація лікаря", price: "500", priceCurrency: "UAH" },
+        { "@type": "Offer", name: "Імплантація одного зуба під ключ", priceSpecification: { "@type": "PriceSpecification", minPrice: "560", priceCurrency: "EUR" } },
+        { "@type": "Offer", name: "Керамічний вінір", price: "210", priceCurrency: "EUR" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} jsonld={jsonld}>
+  <Header slot="header" />
+  <Hero />
+  <Napryamy />
+  <Rezultaty />
+  <Likar />
+  <Tsiny />
+  <Poslugy />
+  <Klinika />
+  <Faq />
+  <Kontakty />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

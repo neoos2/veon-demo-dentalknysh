@@ -1,0 +1,50 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import Messengers from "./Messengers.astro";
+import { nav, phone, FUTURE } from "../data/clinic";
+---
+<header class="hdr" data-rec="UX-R002">
+  <div class="container hdr__row">
+    <a class="hdr__logo" href="#top" aria-label="DentalKnysh, на початок сторінки">
+      <img src="img/logo.png" width="210" height="49" alt="DentalKnysh" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <ul class="hdr__lang" aria-label="Мова сайту">
+      <li><span aria-current="true" lang="uk">UA</span></li>
+      <li><FutureLink note={FUTURE}><span lang="en">EN</span></FutureLink></li>
+      <li><FutureLink note={FUTURE}><span lang="pl">PL</span></FutureLink></li>
+    </ul>
+
+    <a class="hdr__phone" href={phone.href}>{phone.display}</a>
+    <a class="btn btn--line hdr__book" href="#kontakty">Записатися</a>
+
+    <a class="hdr__icon" href={phone.href} aria-label={`Зателефонувати ${phone.display}`}>
+      <Icon name="phone" />
+    </a>
+
+    <details class="menu" data-menu>
+      <summary class="hdr__menu-btn"><span class="menu__open">Меню</span><span class="menu__close">Закрити</span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Меню">
+          <ul class="menu__list">
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="btn btn--action menu__call" href={phone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+        <Messengers />
+        <ul class="menu__lang" aria-label="Мова сайту">
+          <li><span aria-current="true" lang="uk">UA</span></li>
+          <li><FutureLink note={FUTURE}><span lang="en">EN</span></FutureLink></li>
+          <li><FutureLink note={FUTURE}><span lang="pl">PL</span></FutureLink></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { directions, FUTURE } from "../data/clinic";
+---
+<section id="poslugy" class="index" aria-labelledby="index-title" data-rec="UX-R010">
+  <div class="container index__grid">
+    <h2 id="index-title" class="h2 index__title">Усі напрямки лікування</h2>
+    <ol class="index__list">
+      {directions.map((d) => (
+        <li class="index__item">
+          <h3 class="index__name"><FutureLink note={FUTURE}>{d.title}</FutureLink></h3>
+          <p class="index__services">{d.items.join(", ")}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

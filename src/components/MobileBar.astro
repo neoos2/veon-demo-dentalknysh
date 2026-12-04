@@ -1,0 +1,15 @@
+---
+// Bottom bar on phones (UX-R004): appears once the hero plate leaves the screen.
+import Icon from "./Icon.astro";
+import Messengers from "./Messengers.astro";
+import { phone } from "../data/clinic";
+---
+<div class="mbar" data-mbar data-rec="UX-R004">
+  <div class="mbar__msg" id="mbar-msg" data-mbar-msg hidden>
+    <Messengers tone="dark" />
+  </div>
+  <div class="mbar__row">
+    <a class="btn btn--action mbar__call" href={phone.href}><Icon name="phone" /><span>Зателефонувати</span></a>
+    <button class="btn btn--outline mbar__write" type="button" aria-expanded="false" aria-controls="mbar-msg" data-mbar-toggle>Написати</button>
+  </div>
+</div>

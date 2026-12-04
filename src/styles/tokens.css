@@ -1,0 +1,87 @@
+/* Hallmark · shape: custom estimate · genre: editorial · theme: custom · job: book · idea: "Все важливе відомо до крісла: сторінка як відкритий кошторис лікаря, де в кожного твердження є сума або ім'я" · vibe: "open estimate, graphite plaque, calm clinic"
+ * paper: #FFFFFF · accent: #2B96CC · display: Fixel Display · body: Fixel Text · hero: typographic sum of the implant price on taupe, graphite first-visit plaque with call and messengers, team photo strip at the fold · nav: sticky white bar with six anchors, phone as text and an outline booking button · footer: short white trust tail with logo, licence and legal links · imagery: client photos · signature: the implant price set as an equation 250 + 170 + 140 = 560 €
+ * axes: light/grotesk-sans/chromatic-blue · posture: restrained · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, client photos are 500–800 px wide, so they stay in columns ≤ 420 px and only the 1800 px team photo runs full width */
+/* Hallmark · waive 7b · --color-paper #FFFFFF used as ground and text on graphite · design/concept.md «Палітра»: white is the clinic's own marble floor and walls, the approved ground; the taupe #E8E2DA and graphite carry the warmth */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+@font-face { font-family: "Fixel Display"; src: url("../assets/fonts/fixel-display-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("../assets/fonts/fixel-text-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("../assets/fonts/fixel-text-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("../assets/fonts/fixel-text-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+/* Metric fallbacks keep the swap from shifting the layout. */
+@font-face { font-family: "Fixel Display Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; }
+@font-face { font-family: "Fixel Text Fallback"; src: local("Arial"); size-adjust: 102%; ascent-override: 94%; descent-override: 24%; }
+
+:root {
+  /* Colour roles (concept.md, «Палітра») */
+  --color-ink: #1B1C1E;
+  --color-action: #2B96CC;
+  --color-action-hover: #55ADDA;
+  --color-link: #145F8A;
+  --color-paper: #FFFFFF;
+  --color-warm: #E8E2DA;
+  --color-muted: #665D55;
+  --color-muted-dark: #B9B2AA;
+
+  /* Base names used by global.css */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-link);
+
+  /* Type */
+  --font-display: "Fixel Display", "Fixel Display Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Text Fallback", system-ui, sans-serif;
+  --fs-figure: clamp(3.5rem, 2.2rem + 5.333vw, 7rem);
+  --fs-term: calc(var(--fs-figure) / 2);
+  --fs-h1: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
+  --fs-h2: clamp(1.75rem, 1.471rem + 1.143vw, 2.5rem);
+  --fs-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --fs-body: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);
+  --fs-small: 0.875rem;
+  --lh-figure: 1;
+  --lh-h1: 1.05;
+  --lh-h2: 1.1;
+  --lh-h3: 1.25;
+  --lh-body: 1.55;
+  --lh-small: 1.45;
+
+  /* Space (base 8) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --s-7: 10.5rem;
+  --section-dense: clamp(4rem, 2.89rem + 4.57vw, 6.5rem);
+  --section-wide: clamp(6.5rem, 4.27rem + 9.14vw, 10.5rem);
+
+  /* Grid */
+  --container: 82rem;
+  --gutter: 1.25rem;
+  --gap: 1rem;
+  --space: var(--gutter);
+  --measure: 68ch;
+
+  /* Shape */
+  --radius: 2px;
+  --radius-plate: 0;
+  --focus-ring: 2px;
+
+  /* Chrome */
+  --header-full: 4rem;
+  --header-h: 4.5rem;
+  --bar-h: 4.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --dur-fast: 150ms;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 2.5rem; --gap: 1.5rem; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 4rem; --header-full: 5rem; --header-h: 5rem; }
+}

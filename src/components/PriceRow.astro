@@ -1,0 +1,9 @@
+---
+// One line of the estimate: name on the left, price on the right edge.
+interface Props { name: string; price: string; strong?: boolean; }
+const { name, price, strong = false } = Astro.props;
+---
+<div class:list={["row", { "row--strong": strong }]}>
+  <dt class="row__name">{name}</dt>
+  <dd class="row__price">{price}</dd>
+</div>

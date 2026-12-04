@@ -1,0 +1,19 @@
+---
+// Viber / Telegram / WhatsApp as labelled outline buttons (UX-R003). tone: "dark" on graphite, "light" on paper/taupe.
+import Icon from "./Icon.astro";
+import { messengers } from "../data/clinic";
+interface Props { tone?: "dark" | "light"; class?: string; label?: string; }
+const { tone = "light", class: cls, label = "Написати в месенджер" } = Astro.props;
+---
+<div class:list={["msgr-wrap", cls]}>
+<ul class:list={["msgr", `msgr--${tone}`]} aria-label={label} data-rec="UX-R003">
+  {messengers.map((m) => (
+    <li>
+      <a class="btn btn--outline msgr__btn" href={m.href} target={m.href.startsWith("http") ? "_blank" : undefined} rel={m.href.startsWith("http") ? "noopener" : undefined} data-messenger={m.id}>
+        <Icon name={m.id} />
+        <span>{m.label}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+</div>

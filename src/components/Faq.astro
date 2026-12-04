@@ -1,0 +1,20 @@
+---
+import { faq, phone } from "../data/clinic";
+---
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div class="faq__side">
+      <h2 id="faq-title" class="h2">Питання перед лікуванням</h2>
+      <p>Не знайшли відповідь? Запитайте адміністратора.</p>
+      <p><a class="faq__phone" href={phone.href}>{phone.display}</a></p>
+    </div>
+    <div class="faq__list">
+      {faq.map((f) => (
+        <details class="qa">
+          <summary><h3 class="qa__q">{f.q}</h3><span class="qa__mark" aria-hidden="true"></span></summary>
+          <p class="qa__a">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

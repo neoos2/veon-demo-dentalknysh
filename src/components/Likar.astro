@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { team, FUTURE } from "../data/clinic";
+---
+<section id="likar" class="doc" aria-labelledby="doc-title">
+  <div class="container doc__grid">
+    <h2 id="doc-title" class="h2 doc__title">Хто лікує</h2>
+    <figure class="doc__main-photo">
+      <img src="img/likar-igor-igorovych-480.webp" srcset="img/likar-igor-igorovych-480.webp 480w, img/likar-igor-igorovych-760.webp 760w" sizes="(min-width: 1200px) 520px, (min-width: 768px) 40vw, 90vw" width="480" height="600" alt="Головний лікар Ігор Ігорович Книш у кабінеті клініки" loading="lazy" decoding="async" />
+    </figure>
+
+    <div class="doc__text">
+      <h3 class="doc__name">Книш Ігор Ігорович</h3>
+      <p class="doc__role">Головний лікар, хірург-імплантолог, ортопед. Стоматолог з 2011 року.</p>
+      <p class="doc__exp">1000+ імплантацій і 10+ років практики — його особистий клінічний досвід.</p>
+
+      <div class="doc__second">
+        <img src="img/likar-igor-vitaliiovych-480.webp" width="480" height="600" alt="Лікар-ортопед Ігор Віталійович Книш" loading="lazy" decoding="async" />
+        <div>
+          <h3 class="doc__name doc__name--small">Книш Ігор Віталійович</h3>
+          <p class="doc__role">Ортопед, стоматолог з 1989 року.</p>
+          <p class="doc__family">Сімейна стоматологія</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc__team">
+      <h3 class="doc__team-title">Команда: 12 фахівців</h3>
+      <ul class="doc__list">
+        {team.map((t) => <li><span class="doc__list-name">{t.name}</span> <span class="doc__list-role">{t.role}</span></li>)}
+      </ul>
+      <p class="doc__more"><FutureLink note={FUTURE} class="flink">Усі лікарі</FutureLink></p>
+    </div>
+  </div>
+</section>
